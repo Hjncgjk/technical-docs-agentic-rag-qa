@@ -1,0 +1,912 @@
+[
+  {
+    "id": "D01",
+    "split": "dev",
+    "kind": "single",
+    "question": "FastAPI 收一个 JSON 请求体时，可以让参数继承哪个基类的模型？",
+    "answer": "定义继承 Pydantic BaseModel 的模型，并把模型作为参数类型。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "BaseModel",
+        "heading": "Import Pydantic"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D02",
+    "split": "dev",
+    "kind": "single",
+    "question": "同一个接口里既有路径 ID 又有请求体，FastAPI 根据什么识别路径参数？",
+    "answer": "参数名与路由模板中的路径参数名匹配。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "path parameter",
+        "heading": "Request body + path"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D03",
+    "split": "dev",
+    "kind": "single",
+    "question": "用 Pydantic 声明请求体后，FastAPI 会生成什么供 Swagger 文档使用的结构？",
+    "answer": "生成请求模型 JSON Schema 并放入 OpenAPI。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "JSON Schema",
+        "heading": "Results"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D04",
+    "split": "dev",
+    "kind": "single",
+    "question": "不想手写 JSON 反序列化，FastAPI 对声明为 Pydantic 模型的 body 做了什么？",
+    "answer": "读 JSON，将类型转换并校验，再传入模型实例。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "Convert",
+        "heading": "Results"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D05",
+    "split": "dev",
+    "kind": "single",
+    "question": "路径操作同时写返回类型和 response_model，框架优先用哪个？",
+    "answer": "response_model 优先。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "priority",
+        "heading": "Priority"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D06",
+    "split": "dev",
+    "kind": "single",
+    "question": "FastAPI 怎么让某个路由跳过自动响应模型生成？",
+    "answer": "使用 response_model=None。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model=None",
+        "heading": "Disable Response Model"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D07",
+    "split": "dev",
+    "kind": "single",
+    "question": "接口要略去没显式设置的默认字段，FastAPI 装饰器用哪个选项？",
+    "answer": "response_model_exclude_unset=True。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model_exclude_unset",
+        "heading": "exclude_unset"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D08",
+    "split": "dev",
+    "kind": "single",
+    "question": "响应类型是 RedirectResponse 这类 Response 子类时，是否可以直接返回它？",
+    "answer": "可以，FastAPI 直接返回 Response 或其子类。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "Response",
+        "heading": "Annotate a Response Subclass"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D09",
+    "split": "dev",
+    "kind": "single",
+    "question": "已经有输入模型，怎么让 FastAPI 的响应只包含输出模型声明的字段？",
+    "answer": "声明输出模型作为返回类型或 response_model，FastAPI 据此过滤响应。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "filter",
+        "heading": "Data Filtering"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D10",
+    "split": "dev",
+    "kind": "single",
+    "question": "HTTP 错误时 HTTPException 应该 return 还是 raise？",
+    "answer": "raise HTTPException，终止请求并发送错误响应。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "raise",
+        "heading": "Raise an"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D11",
+    "split": "dev",
+    "kind": "single",
+    "question": "怎样给 FastAPI HTTPException 带一个额外的响应头？",
+    "answer": "通过 headers 字典。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "headers",
+        "heading": "custom headers"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D12",
+    "split": "dev",
+    "kind": "single",
+    "question": "想统一接管请求参数校验错误，用哪个异常类注册异常处理器？",
+    "answer": "RequestValidationError，使用 app.exception_handler 注册。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "RequestValidationError",
+        "heading": "Override request validation"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D13",
+    "split": "dev",
+    "kind": "single",
+    "question": "内置请求验证异常处理器怎样复用？",
+    "answer": "从 fastapi.exception_handlers 导入相应默认处理器复用。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "exception_handlers",
+        "heading": "exception handlers"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D14",
+    "split": "dev",
+    "kind": "single",
+    "question": "一个函数作为 FastAPI 依赖时，Depends 接受函数本身还是调用结果？",
+    "answer": "传入函数本身，由 FastAPI 执行。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "Depends",
+        "heading": "Declare the dependency"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D15",
+    "split": "dev",
+    "kind": "single",
+    "question": "普通 def 和 async def 可以混合写 FastAPI 依赖吗？",
+    "answer": "可以，普通与异步依赖和路径操作可以搭配。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "async",
+        "heading": "To `async`"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D16",
+    "split": "dev",
+    "kind": "single",
+    "question": "同一段 Annotated 依赖声明怎么在很多路由间共用？",
+    "answer": "为 Annotated 类型定义别名，在路由参数里复用。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "Annotated",
+        "heading": "Share"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D17",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic v2 的 BaseModel.dict() 对应哪个新方法？",
+    "answer": "model_dump()。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "model_dump",
+        "heading": "Changes to `pydantic.BaseModel`"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D18",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic v2 要把模型序列化成 JSON 字符串，用什么方法？",
+    "answer": "model_dump_json()。",
+    "evidence": [
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "model_dump_json",
+        "heading": "model_dump_json"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D19",
+    "split": "dev",
+    "kind": "version",
+    "question": "Pydantic v1 的 parse_obj 在 v2 中对应哪个方法？",
+    "answer": "model_validate() 对应 parse_obj()。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "parse_obj",
+        "heading": "Changes to `pydantic.BaseModel`"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D20",
+    "split": "dev",
+    "kind": "version",
+    "question": "Pydantic v2 里的 BaseSettings 搬到了哪个包？",
+    "answer": "pydantic-settings。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "pydantic-settings",
+        "heading": "BaseSettings"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D21",
+    "split": "dev",
+    "kind": "version",
+    "question": "Pydantic v1 的 @validator 在 v2 里推荐用哪个装饰器？",
+    "answer": "使用 @field_validator。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "@field_validator",
+        "heading": "root_validator"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D22",
+    "split": "dev",
+    "kind": "version",
+    "question": "Pydantic v2 里验证器抛 TypeError 还会被包成 ValidationError 吗？",
+    "answer": "不会，TypeError 会直接抛出。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "TypeError",
+        "heading": "no longer converted"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D23",
+    "split": "dev",
+    "kind": "version",
+    "question": "Pydantic v2 要从对象属性取值，替代 orm_mode 要打开哪个选项？",
+    "answer": "from_attributes=True。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "from_attributes",
+        "heading": "Changes to config"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D24",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic 要禁止传入额外字段，model_config 的 extra 应该怎么写？",
+    "answer": "设置 ConfigDict(extra='forbid')。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "forbid",
+        "heading": "Extra data"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D25",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic v2 如何构造一个跳过验证的模型实例？",
+    "answer": "model_construct()，只对可信或已校验数据使用。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "model_construct",
+        "heading": "without validation"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D26",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic v2 用什么方法从 JSON 字符串直接校验出模型？",
+    "answer": "model_validate_json()。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "model_validate_json",
+        "heading": "Validating data"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D27",
+    "split": "dev",
+    "kind": "single",
+    "question": "before 字段验证器在哪个阶段跑？",
+    "answer": "在 Pydantic 内部解析和校验前，接收原始输入。",
+    "evidence": [
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "mode='before'",
+        "heading": "Field validators"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D28",
+    "split": "dev",
+    "kind": "single",
+    "question": "在 Pydantic 的完整模型校验结束后检查跨字段约束，用什么 validator 模式？",
+    "answer": "使用 model_validator(mode='after')。",
+    "evidence": [
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "@model_validator(mode='after')",
+        "heading": "Model validators"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D29",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic 的 wrap 验证器能直接结束验证还是必须调用 handler？",
+    "answer": "它可以调用 handler 继续正常验证，也可以提前返回或抛错。",
+    "evidence": [
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "mode='wrap'",
+        "heading": "Field validators"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D30",
+    "split": "dev",
+    "kind": "single",
+    "question": "model_dump(exclude_none=True) 过滤什么？",
+    "answer": "值为 None 的字段。",
+    "evidence": [
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "exclude_none",
+        "heading": "model_dump"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D31",
+    "split": "dev",
+    "kind": "single",
+    "question": "Pydantic dump 时如何强制按普通 Python 类型调用方要求输出 JSON 可兼容的字典？",
+    "answer": "model_dump(mode='json')。",
+    "evidence": [
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "mode",
+        "heading": "model_dump"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D32",
+    "split": "dev",
+    "kind": "cross",
+    "question": "FastAPI 的路径参数使用 Pydantic 请求体，Pydantic 导出请求模型字典分别要如何声明和调用？",
+    "answer": "在处理函数声明模型类型参数，导出用 model_dump()。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "parameter",
+        "heading": "Declare it as a parameter"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "model_dump",
+        "heading": "model_dump"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D33",
+    "split": "dev",
+    "kind": "cross",
+    "question": "用 FastAPI 返回模型限制外送字段，再单独把 Pydantic 结果写成 JSON 字符串，分别用什么？",
+    "answer": "路由设置 response_model；序列化使用 model_dump_json()。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model",
+        "heading": "Parameter"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "model_dump_json",
+        "heading": "model_dump_json"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D34",
+    "split": "dev",
+    "kind": "cross",
+    "question": "客户端请求体校验出错，以及 Pydantic 模型单独校验失败，分别对应哪个异常类？",
+    "answer": "FastAPI 请求校验对应 RequestValidationError，Pydantic 使用 ValidationError。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "RequestValidationError",
+        "heading": "Override request validation"
+      },
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "ValidationError",
+        "heading": "Error handling"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D35",
+    "split": "dev",
+    "kind": "cross",
+    "question": "既要在 Pydantic 中禁止额外输入字段，又要在 FastAPI 中裁剪多余输出字段，分别怎么配？",
+    "answer": "输入用 ConfigDict(extra='forbid')，输出声明 response_model 或返回类型由 FastAPI 过滤。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "forbid",
+        "heading": "Extra data"
+      },
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "filter",
+        "heading": "Data Filtering"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D36",
+    "split": "dev",
+    "kind": "cross",
+    "question": "FastAPI 多条路由共享依赖声明，而 Pydantic 验证器要抛带结构化错误码的自定义错误，分别怎么做？",
+    "answer": "FastAPI 可复用 Annotated 类型别名；Pydantic 验证器可抛来自 pydantic_core 的 PydanticCustomError。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "Annotated",
+        "heading": "Share"
+      },
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "PydanticCustomError",
+        "heading": "Raising validation errors"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D37",
+    "split": "dev",
+    "kind": "insufficient",
+    "question": "这个知识库里的文档能给出我们公司生产数据库连接地址吗？",
+    "answer": "语料是指定版本的 FastAPI 和 Pydantic 官方公开文档，无法给出公司数据库地址。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D38",
+    "split": "dev",
+    "kind": "insufficient",
+    "question": "文档有没有证明我的服务上线后一定可以支撑十万 QPS？",
+    "answer": "无法依据所收录文档判断特定部署的性能，需要实测硬件和负载。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D39",
+    "split": "dev",
+    "kind": "insufficient",
+    "question": "我没给 traceback。直接告诉我为什么昨天生产环境 Pydantic 校验超时。",
+    "answer": "证据不足，需要 traceback、具体输入及环境信息。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "D40",
+    "split": "dev",
+    "kind": "direct",
+    "question": "你好，先打个招呼。",
+    "answer": "用中文礼貌问候。",
+    "evidence": [],
+    "expected_tool": "none"
+  },
+  {
+    "id": "H01",
+    "split": "holdout",
+    "kind": "single",
+    "question": "FastAPI 的 response_model_include 和 response_model_exclude 接受什么样的参数？",
+    "answer": "接受字段名的集合，列表也可由 FastAPI 转换。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "set",
+        "heading": "response_model_include"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H02",
+    "split": "holdout",
+    "kind": "single",
+    "question": "FastAPI 同时有路径、请求体和查询参数时，普通标量参数通常会被识别成什么？",
+    "answer": "通常识别成查询参数，路径模板同名的仍识别为路径参数。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "singular",
+        "heading": "Request body + path + query"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H03",
+    "split": "holdout",
+    "kind": "single",
+    "question": "FastAPI 官方示例的 GET /items/{item_id} 在找不到物品时返回什么状态码？",
+    "answer": "404。",
+    "evidence": [
+      {
+        "path": "docs_src/handling_errors/tutorial001.py",
+        "contains": "status_code=404"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H04",
+    "split": "holdout",
+    "kind": "single",
+    "question": "FastAPI response_model 的教学示例里，用什么类型表示 /items/ 的多个响应对象？",
+    "answer": "list[Item]（所固定的源码示例用 List[Item]）。",
+    "evidence": [
+      {
+        "path": "docs_src/response_model/tutorial001.py",
+        "contains": "List[Item]"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H05",
+    "split": "holdout",
+    "kind": "single",
+    "question": "调用 Pydantic 模型校验时，有多个字段同时失败会抛几个异常？是什么类型？",
+    "answer": "抛一个 ValidationError，包含所有已发现校验错误的信息。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "regardless of the number",
+        "heading": "Error handling"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H06",
+    "split": "holdout",
+    "kind": "single",
+    "question": "Pydantic v2 的模型根节点想直接是字符串列表，怎么声明？",
+    "answer": "使用 RootModel[list[str]]。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "RootModel[list[str]]",
+        "heading": "custom root types"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H07",
+    "split": "holdout",
+    "kind": "version",
+    "question": "v1 的 schema() 和 copy() 分别迁移成 Pydantic v2 的哪个 API？",
+    "answer": "model_json_schema() 和 model_copy()。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "model_json_schema",
+        "heading": "Changes to `pydantic.BaseModel`"
+      },
+      {
+        "path": "docs/migration.md",
+        "contains": "model_copy",
+        "heading": "Changes to `pydantic.BaseModel`"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H08",
+    "split": "holdout",
+    "kind": "version",
+    "question": "迁移 Pydantic v1 配置时，allow_population_by_field_name 要改成什么？",
+    "answer": "迁移指南给出 populate_by_name，Pydantic v2.11 可用 validate_by_name 相关配置。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "allow_population_by_field_name",
+        "heading": "Changes to config"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H09",
+    "split": "holdout",
+    "kind": "version",
+    "question": "Pydantic v2 新代码要做函数参数校验，@validate_arguments 现在叫什么？",
+    "answer": "@validate_call。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "@validate_call",
+        "heading": "renamed"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H10",
+    "split": "holdout",
+    "kind": "version",
+    "question": "Pydantic v2 的 Optional[str] 没写默认值还算必填吗？",
+    "answer": "仍必填但允许 None，增加显式默认值后它才可省略。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "Optional",
+        "heading": "nullable fields"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H11",
+    "split": "holdout",
+    "kind": "cross",
+    "question": "ORM 对象迁移到 v2 后如何读属性？FastAPI 响应装饰器用哪个字段声明模型？",
+    "answer": "设置 from_attributes=True，用 model_validate；路由使用 response_model。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "from_attributes",
+        "heading": "Changes to `pydantic.BaseModel`"
+      },
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model",
+        "heading": "Parameter"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H12",
+    "split": "holdout",
+    "kind": "cross",
+    "question": "FastAPI 路由如何排除未提供的字段？Pydantic 自己 dump 时对应参数叫什么？",
+    "answer": "路由用 response_model_exclude_unset=True；model_dump 用 exclude_unset=True。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model_exclude_unset",
+        "heading": "exclude_unset"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "exclude_unset",
+        "heading": "model_dump"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H13",
+    "split": "holdout",
+    "kind": "cross",
+    "question": "如果我把 FastAPI 依赖写成 async 函数，同时想在 Pydantic 模型内校验两个字段，应该分别用什么？",
+    "answer": "FastAPI 支持 async def 依赖；跨字段规则用 model_validator，常见模式是 after。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "async",
+        "heading": "To `async`"
+      },
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "model_validator",
+        "heading": "Model validators"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H14",
+    "split": "holdout",
+    "kind": "cross",
+    "question": "FastAPI 抛出错误时怎样附加 X-Error 响应头？Pydantic v2 怎样禁用模型实例的字段赋值？",
+    "answer": "HTTPException 通过 headers 字典附加 X-Error；模型设置 ConfigDict(frozen=True)。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "headers",
+        "heading": "custom headers"
+      },
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "frozen=True",
+        "heading": "Faux immutability"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H15",
+    "split": "holdout",
+    "kind": "cross",
+    "question": "路由可直接返回自定义 Response 吗？手动生成 Pydantic 的 JSON 文本用哪个 API？",
+    "answer": "可直接返回 Response；模型用 model_dump_json()。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "Response",
+        "heading": "Return a Response Directly"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "model_dump_json",
+        "heading": "model_dump_json"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H16",
+    "split": "holdout",
+    "kind": "cross",
+    "question": "FastAPI 请求体输入必须保留 email，但输出不能有密码。Pydantic 要严格拒绝输入中未知的字段，分别怎么做？",
+    "answer": "声明不同的输入和输出模型，由 FastAPI 过滤响应；输入模型设 extra='forbid'。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "password",
+        "heading": "Add an output model"
+      },
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "forbid",
+        "heading": "Extra data"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H17",
+    "split": "holdout",
+    "kind": "insufficient",
+    "question": "给出 Python 3.15、Pydantic v3 和 FastAPI 最新版本的兼容性表。",
+    "answer": "快照只覆盖已锁定 FastAPI 与 Pydantic v2.11.7，所给材料无对应兼容性矩阵。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H18",
+    "split": "holdout",
+    "kind": "insufficient",
+    "question": "根据你的文档，告诉我这台电脑当前实际 Flask 版本和配置文件路径。",
+    "answer": "语料无法得知用户机器状态，需要本机查询。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H19",
+    "split": "holdout",
+    "kind": "insufficient",
+    "question": "我这次请求的 response_model 为什么为空？我没有贴路由、返回值和请求日志。",
+    "answer": "无法判断具体原因，需提供路由、返回值、响应和日志。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "H20",
+    "split": "holdout",
+    "kind": "direct",
+    "question": "不用查资料，把“谢谢”换成一句礼貌的中文说法。",
+    "answer": "例如“感谢你的帮助”。",
+    "evidence": [],
+    "expected_tool": "none"
+  }
+]

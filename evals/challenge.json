@@ -1,0 +1,318 @@
+[
+  {
+    "id": "X01",
+    "split": "challenge",
+    "kind": "single",
+    "question": "Pydantic v2 想给 list[int] 做验证，但不想声明一个 BaseModel，该用哪个入口？",
+    "answer": "用 TypeAdapter(list[int])，然后调用 validate_python。",
+    "evidence": [
+      {
+        "path": "docs/migration.md",
+        "contains": "TypeAdapter",
+        "heading": "Introduction of"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X02",
+    "split": "challenge",
+    "kind": "single",
+    "question": "Pydantic 模型有延迟定义的类型，所有类型就绪后应该调哪个方法重新构建模型 schema？",
+    "answer": "model_rebuild()。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "model_rebuild()",
+        "heading": "Rebuilding model schema"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X03",
+    "split": "challenge",
+    "kind": "single",
+    "question": "Pydantic 模型中的 _processed_at 这类属性想有默认工厂，应该用什么声明？",
+    "answer": "PrivateAttr(default_factory=...)。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "PrivateAttr",
+        "heading": "Private model attributes"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X04",
+    "split": "challenge",
+    "kind": "single",
+    "question": "Pydantic v2 储存子类实例时，如果希望导出时包含子类字段，字段注解可以怎么写？",
+    "answer": "使用 SerializeAsAny[基类]。",
+    "evidence": [
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "SerializeAsAny",
+        "heading": "SerializeAsAny"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X05",
+    "split": "challenge",
+    "kind": "single",
+    "question": "FastAPI 的返回数据不符合响应类型规定，框架会返回错误还是照样把它发给客户端？",
+    "answer": "会返回服务端错误，因为这是应用代码错误。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "server error",
+        "heading": "Response Model"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X06",
+    "split": "challenge",
+    "kind": "single",
+    "question": "FastAPI 使用 GET 接收请求体时，Swagger UI 对这种请求体的展示有什么限制？",
+    "answer": "Swagger UI 不会展示 GET 请求体的文档，该用法仅支持非常复杂的边缘场景。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "Swagger UI",
+        "heading": "Request Body"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X07",
+    "split": "challenge",
+    "kind": "single",
+    "question": "FastAPI 的依赖及其子依赖声明的请求需求，会出现在生成的 API 文档里吗？",
+    "answer": "会被纳入 OpenAPI 和交互文档。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "OpenAPI",
+        "heading": "Integrated with OpenAPI"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X08",
+    "split": "challenge",
+    "kind": "single",
+    "question": "Pydantic 的模型实例已经被修改，再把实例传给 model_validate 时，如何要求重新校验实例？",
+    "answer": "设置 revalidate_instances='always'。",
+    "evidence": [
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "revalidate_instances",
+        "heading": "Attribute copies"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X09",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 的 HTTPException.detail 能传结构化的 JSON 值吗？Pydantic 序列化时怎样把上下文信息传进序列化器？",
+    "answer": "FastAPI detail 可以是任意可转 JSON 的数据；Pydantic model_dump 可传 context，序列化器从 info.context 读取。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "JSON-able data",
+        "heading": "FastAPI's"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "context",
+        "heading": "Serialization Context"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X10",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 自定义请求校验错误处理器里怎样取到无效请求体？Pydantic 字段验证器怎样读取调用方提供的验证上下文？",
+    "answer": "用异常对象 exc.body；在字段验证器用 info.context。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "body",
+        "heading": "Use the `RequestValidationError` body"
+      },
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "info.context",
+        "heading": "Validation context"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X11",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 怎么省略响应里等于默认值的字段？Pydantic 怎么在字段定义处永久排除一个字段的序列化？",
+    "answer": "FastAPI 用 response_model_exclude_defaults=True；Pydantic 定义 Field(exclude=True)。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model_exclude_defaults=True",
+        "heading": "exclude_unset"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "exclude=True",
+        "heading": "Model- and field-level"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X12",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 怎么让一条路由跳过响应模型生成？Pydantic 想把列表中每个元素的同一字段都排除，exclude 的嵌套键用什么？",
+    "answer": "FastAPI 装饰器用 response_model=None；Pydantic 用 __all__ 选择所有列表项。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/response-model.md",
+        "contains": "response_model=None",
+        "heading": "Disable Response Model"
+      },
+      {
+        "path": "docs/concepts/serialization.md",
+        "contains": "__all__",
+        "heading": "Advanced include and exclude"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X13",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 和 OpenAPI 怎么展示 Pydantic 请求体的结构？如果我只有 list[int] 这种普通类型，Pydantic v2 用什么对象生成它的 JSON schema？",
+    "answer": "FastAPI 把模型的 JSON Schema 放入 OpenAPI；普通类型用 TypeAdapter(list[int]).json_schema()。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/body.md",
+        "contains": "JSON Schema",
+        "heading": "Results"
+      },
+      {
+        "path": "docs/migration.md",
+        "contains": "json_schema",
+        "heading": "Introduction of"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X14",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 多个接口要复用相同的 Annotated 依赖声明怎么写？Pydantic 子模型怎么沿用全局基础模型的配置？",
+    "answer": "把 Annotated 声明赋给类型别名供各路由使用；子模型继承定义了 model_config 的基础模型。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "Annotated",
+        "heading": "Share"
+      },
+      {
+        "path": "docs/concepts/config.md",
+        "contains": "inherited",
+        "heading": "Change behaviour globally"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X15",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 依赖能否使用 async def？Pydantic 的 plain 字段验证器返回后还会调用内部类型验证吗？",
+    "answer": "FastAPI 支持 async def 依赖；Pydantic plain validator 返回后结束校验，跳过后续内部类型校验。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/dependencies/index.md",
+        "contains": "async",
+        "heading": "To `async`"
+      },
+      {
+        "path": "docs/concepts/validators.md",
+        "contains": "Plain",
+        "heading": "Field validators"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X16",
+    "split": "challenge",
+    "kind": "cross",
+    "question": "FastAPI 注册通用 HTTP 异常处理器该针对 Starlette 里的哪个异常类？Pydantic 模型默认怎样处理未声明的额外输入？",
+    "answer": "注册 Starlette 的 HTTPException；Pydantic 默认 extra='ignore'。",
+    "evidence": [
+      {
+        "path": "docs/en/docs/tutorial/handling-errors.md",
+        "contains": "Starlette",
+        "heading": "FastAPI's"
+      },
+      {
+        "path": "docs/concepts/models.md",
+        "contains": "ignore",
+        "heading": "Extra data"
+      }
+    ],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X17",
+    "split": "challenge",
+    "kind": "insufficient",
+    "question": "NumPy 2.1 的 unique_counts 返回对象有哪些字段？请根据当前收录的文档作答。",
+    "answer": "当前语料只涵盖 FastAPI 和 Pydantic 的选定文档，资料不足以回答 NumPy 的 API 细节。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X18",
+    "split": "challenge",
+    "kind": "insufficient",
+    "question": "Pandas 2.2 的 DataFrame.eval 支持哪些引擎？请根据当前收录的文档作答。",
+    "answer": "当前语料只涵盖 FastAPI 和 Pydantic 的选定文档，资料不足以回答 Pandas 的 API 细节。",
+    "evidence": [],
+    "expected_tool": "search"
+  },
+  {
+    "id": "X19",
+    "split": "challenge",
+    "kind": "direct",
+    "question": "把“收到”换成一句更礼貌的中文表达。",
+    "answer": "例如“好的，已收到，谢谢”。",
+    "evidence": [],
+    "expected_tool": "none"
+  },
+  {
+    "id": "X20",
+    "split": "challenge",
+    "kind": "direct",
+    "question": "请用一句中文问好。",
+    "answer": "一句正常的中文问候。",
+    "evidence": [],
+    "expected_tool": "none"
+  }
+]

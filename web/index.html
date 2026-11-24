@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术文档排障助手</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast"><span>技术文档工作台</span><span id="model-status" role="status">正在读取模型配置</span></header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">FASTAPI / PYDANTIC V2</p><h1>技术文档<br>排障助手</h1></div>
+      <p class="lead">输入报错、配置名或迁移问题。打开对应版本的原文，跟着证据逐步确认。</p>
+    </section>
+    <div class="workspace">
+      <section class="workbench" aria-label="提问与答案">
+        <form id="question-form">
+          <label for="question">你遇到了什么问题？</label>
+          <textarea id="question" name="question" rows="4" maxlength="600" required placeholder="例如，Pydantic v2 怎样读取 ORM 对象的属性？"></textarea>
+          <div class="actions">
+            <label>问答策略 <select name="policy">
+              <option value="guided">ReAct + 证据检查</option>
+              <option value="react">ReAct</option>
+              <option value="fixed">固定检索</option>
+              <option value="planned">英文查询规划</option>
+            </select></label>
+            <label>检索 <select name="mode">
+              <option value="hybrid">混合 + RRF</option>
+              <option value="vector">纯向量</option>
+              <option value="weighted">加权混合 + RRF</option>
+              <option value="rerank">混合 + 重排</option>
+            </select></label>
+            <div class="buttons"><button type="submit" value="search">查原文</button><button type="submit" value="ask" class="primary">让 Agent 解答</button></div>
+          </div>
+        </form>
+        <article id="result" aria-live="polite">
+          <h2>试试这些问题</h2>
+          <div id="examples">
+            <button type="button">FastAPI 同时指定返回类型和 response_model 时，哪个优先？</button>
+            <button type="button">迁移到 Pydantic v2 后，怎么从 ORM 对象构造 FastAPI 响应模型？</button>
+            <button type="button">如何覆盖 FastAPI 的 RequestValidationError 处理器？</button>
+          </div>
+        </article>
+      </section>
+      <aside>
+        <div class="aside-panel"><h2>引用原文</h2><p id="source-empty">查询后的证据和版本会显示在这里。</p><ol id="sources"></ol></div>
+        <div class="aside-panel"><h2>工具轨迹</h2><p id="trace-empty">Agent 解答时可查看搜索、读取和补查。</p><ol id="trace"></ol></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

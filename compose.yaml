@@ -1,0 +1,39 @@
+services:
+  retrieval:
+    build: .
+    image: c12-doc-agent:local
+    command: ["python", "main.py", "mcp", "--host", "0.0.0.0"]
+    environment:
+      HF_HOME: /models
+      C12_CACHE: /index
+      C12_LOCAL_M3_DIR: /models/local-bge-m3
+    volumes:
+      - model-cache:/models
+      - index-cache:/index
+      - ./.cache/bge-m3:/models/local-bge-m3:ro
+    ports:
+      - "127.0.0.1:8514:8514"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8514), 2).close()"]
+      interval: 15s
+      timeout: 3s
+      retries: 20
+      start_period: 300s
+  app:
+    build: .
+    image: c12-doc-agent:local
+    command: ["python", "main.py", "serve", "--host", "0.0.0.0"]
+    environment:
+      C12_MCP_URL: http://retrieval:8514/mcp
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      C12_LLM_API_KEY: ${C12_LLM_API_KEY:-}
+      C12_LLM_MODEL: ${C12_LLM_MODEL:-deepseek-flash}
+      C12_LLM_BASE_URL: ${C12_LLM_BASE_URL:-https://api.deepseek.com}
+    ports:
+      - "127.0.0.1:8513:8513"
+    depends_on:
+      retrieval:
+        condition: service_healthy
+volumes:
+  model-cache:
+  index-cache:
