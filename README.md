@@ -1,4 +1,4 @@
-# 技术文档排障助手 · Agentic RAG
+# 技术文档 Agentic RAG 问答系统
 
 用中文提问，检索固定版本的 FastAPI 和 Pydantic 原文，在答案旁查看引用、文档版本和工具轨迹。首版收录 FastAPI 0.115.12 与 Pydantic v2.11.7 的选定教程和示例源码，随项目保留许可证。每份文档用上游 Git blob 校验。本项目的一组跨文档问题是「Pydantic v2 怎样读取 ORM 对象属性？FastAPI 路由怎样声明输出模型？」
 
